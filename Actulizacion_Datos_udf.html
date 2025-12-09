@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Universidad UDF Santa María — Actualización de Datos</title>
+  <style>
+    :root {
+      --udf-morado: #4b2a7f;
+      --udf-acento: #7e57c2;
+      --fondo: #f3f0f9;
+      --texto: #1a1a1a;
+      --alerta: #b71c1c;
+      --card: #ffffff;
+    }
+    body {
+      margin: 0; font-family: 'Segoe UI', sans-serif;
+      background: var(--fondo); color: var(--texto);
+      display: flex; flex-direction: column; min-height: 100vh;
+    }
+    header {
+      background: var(--udf-morado); color: #fff;
+      padding: 1rem 2rem; display: flex; align-items: center; gap: 1rem;
+    }
+    header img {
+      height: 60px; border-radius: 8px;
+    }
+    header h1 {
+      margin: 0; font-size: 1.5rem;
+    }
+    .container {
+      display: flex; flex: 1;
+      max-width: 1200px; margin: 0 auto;
+    }
+    aside {
+      width: 20%; padding: 1rem;
+      background: #e9e3f3; border-right: 1px solid #d1c4e9;
+      font-size: 0.95rem; color: #4a148c;
+    }
+    aside h3 {
+      margin-top: 0; font-size: 1.1rem;
+      color: var(--udf-morado);
+    }
+    .alerta {
+      background: #fce4ec; color: var(--alerta);
+      padding: 1rem 2rem; margin: 1rem auto;
+      border-left: 6px solid var(--alerta); border-radius: 8px;
+      max-width: 800px;
+    }
+    main {
+      flex: 1; padding: 2rem;
+      background: var(--card); border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin: 1rem;
+    }
+    h2 {
+      color: var(--udf-morado); margin-top: 2rem;
+    }
+    label {
+      display: block; margin-top: 1rem; font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%; padding: 0.6rem; margin-top: 0.3rem;
+      border: 1px solid #ccc; border-radius: 6px;
+    }
+    button {
+      margin-top: 2rem; padding: 0.75rem 1.5rem;
+      background: var(--udf-acento); color: #fff;
+      border: none; border-radius: 6px; font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #5e35b1;
+    }
+    footer {
+      background: #ede7f6; padding: 1rem;
+      text-align: center; font-size: 0.9rem; color: #4a148c;
+      border-top: 1px solid #d1c4e9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="/attachments/FDpjzh23E9yV8VauPUfSC.png" alt="Logo UDF Santa María" />
+    <div>
+      <h1>Universidad UDF Santa María</h1>
+      <p>Portal de estudiantes — Actualización de datos personales</p>
+    </div>
+  </header>
+
+  <div class="alerta">
+    ⚠️ <strong>Urgente:</strong> Actualiza tus datos personales para acceder al portal institucional.
+  </div>
+
+  <div class="container">
+    <aside>
+      <h3>Información institucional</h3>
+      <p>Este formulario es parte del proceso de actualización semestral de datos personales.</p>
+      <p>Los datos serán utilizados para trámites escolares, credenciales, becas y contacto de emergencia.</p>
+      <p>Si tienes dudas, escribe a <strong>contactoudf@gmail.com</strong>.</p>
+    </aside>
+
+    <main>
+      <form action="procesar_datos.php" method="POST">
+        <h2>Datos de identificación</h2>
+        <label for="matricula">Matrícula *</label>
+        <input type="text" id="matricula" name="matricula" required />
+
+        <label for="curp">CURP *</label>
+        <input type="text" id="curp" name="curp" required maxlength="18" />
+
+        <label for="nombre">Nombre(s) *</label>
+        <input type="text" id="nombre" name="nombre" required />
+
+        <label for="apellidos">Apellidos *</label>
+        <input type="text" id="apellidos" name="apellidos" required />
+
+        <label for="nacimiento">Fecha de nacimiento *</label>
+        <input type="date" id="nacimiento" name="nacimiento" required />
+
+        <label for="estadoCivil">Estado civil</label>
+        <select id="estadoCivil" name="estadoCivil">
+          <option value="">Selecciona</option>
+          <option>Soltero(a)</option>
+          <option>Casado(a)</option>
+          <option>Unión libre</option>
+          <option>Divorciado(a)</option>
+          <option>Viudo(a)</option>
+        </select>
+
+        <h2>Contacto y domicilio</h2>
+        <label for="email">Correo institucional *</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="telefono">Teléfono móvil *</label>
+        <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{10}" />
+
+        <label for="direccion">Dirección completa *</label>
+        <textarea id="direccion" name="direccion" rows="3" required></textarea>
+
+        <label for="cp">Código postal *</label>
+        <input type="text" id="cp" name="cp" required pattern="[0-9]{5}" />
+
+        <h2>Información académica</h2>
+        <label for="programa">Programa académico *</label>
+        <select id="programa" name="programa" required>
+          <option value="">Selecciona</option>
+          <option>Licenciatura en Administración</option>
+          <option>Licenciatura en Ciencias de la Comunicación</option>
+          <option>Licenciatura en Comercio Internacional y Gestión Aduanera</option>
+          <option>Licenciatura en Contaduría Pública</option>
+          <option>Licenciatura en Derecho</option>
+          <option>Licenciatura en Ingeniería en Sistemas Computacionales</option>
+          <option>Licenciatura en Mercadotecnia</option>
+          <option>Licenciatura en Psicología</option>
+        </select>
+
+        <label for="semestre">Semestre actual *</label>
+        <select id="semestre" name="semestre" required>
+          <option value="">Selecciona</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+        </select>
+
+        <h2>Contacto de emergencia</h2>
+        <label for="emergenciaNombre">Nombre del contacto *</label>
+        <input type="text" id="emergenciaNombre" name="emergenciaNombre" required />
+
+        <label for="emergenciaTel">Teléfono de emergencia *</label>
+        <input type="tel" id="emergenciaTel" name="emergenciaTel" required pattern="[0-9]{10}" />
+
+        <button type="submit">Enviar y actualizar</button>
+      </form>
+    </main>
+
+    <aside>
+      <h3>Recomendaciones</h3>
+      <ul>
+        <li>Verifica que tu CURP esté bien escrito.</li>
+        <li>Usa tu correo institucional para recibir notificaciones.</li>
+        <li>Actualiza tu número en caso de cambio.</li>
+        <li>Tu contacto de emergencia debe estar disponible.</li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer>
+    © Universidad UDF Santa María — Dirección de Servicios Escolares<br />
+    Contacto: <strong>contactoudf@gmail.com</strong>
+  </footer>
+</body>
